@@ -27,27 +27,46 @@
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   matchMedia('(min-width: 1181px)').addEventListener('change', () => setMenu(false));
 
+  /* videos: loaded only when needed; poster only with reduced motion or data saver */
+  let videoOk = !reduced && !(navigator.connection && navigator.connection.saveData);
+  const play = v => {
+    if (!v || !videoOk) return;
+    if (!v.src) v.src = v.dataset.src;
+    v.muted = true;
+    v.play().catch(() => {});
+  };
+
   /* slider */
   const hero = $('.hero');
   if (hero) {
     const slides = $$('.slide', hero), tabs = $$('.tab', hero), pause = $('.pause', hero);
-    let i = 0, timer, paused = reduced;
-    const show = n => {
+    let i = 0, timer, paused = !videoOk, seen = true;
+    const show = (n, restart = true) => {
       i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.inert = k !== i; });
+      slides.forEach((s, k) => {
+        const v = $('video', s);
+        s.classList.toggle('on', k === i);
+        s.inert = k !== i;
+        if (k === i && !paused && seen) {
+          if (restart && v.src) v.currentTime = 0;
+          play(v);
+        } else if (k !== i) {
+          setTimeout(() => { if (!s.classList.contains('on')) v.pause(); }, 1200);
+        } else v.pause();
+      });
       tabs.forEach((t, k) => { t.classList.remove('on'); if (k === i) { void t.offsetWidth; t.classList.add('on'); } });
       clearTimeout(timer);
-      if (!paused) timer = setTimeout(() => show(i + 1), 7000);
+      if (!paused && seen) timer = setTimeout(() => show(i + 1), 10000);
     };
     const setPaused = p => {
       paused = p;
       hero.classList.toggle('paused', p);
       pause.setAttribute('aria-pressed', p);
       pause.textContent = p ? '►' : '❚❚';
-      show(i);
+      show(i, false);
     };
     tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
-    pause.addEventListener('click', () => setPaused(!paused));
+    pause.addEventListener('click', () => { if (paused) videoOk = true; setPaused(!paused); });
     let x0 = null;
     hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
     hero.addEventListener('touchend', e => {
@@ -57,7 +76,25 @@
       x0 = null;
     });
     setPaused(paused);
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === seen) return;
+      seen = e.isIntersecting;
+      show(i, false);
+    }).observe(hero);
   }
+
+  /* full-width video bands */
+  $$('.vband').forEach(band => {
+    const v = $('video', band), btn = $('.vtoggle', band);
+    let stopped = !videoOk, visible = false;
+    const sync = () => {
+      if (visible && !stopped) play(v); else v.pause();
+      btn.textContent = stopped ? '►' : '❚❚';
+      btn.setAttribute('aria-pressed', stopped);
+    };
+    btn.addEventListener('click', () => { stopped = !stopped; if (!stopped) videoOk = true; sync(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .2 }).observe(band);
+  });
 
   /* reveal on scroll + count up */
   const count = el => {

@@ -294,31 +294,90 @@ def tiles(c, items):
         f"<h3>{t}</h3><p>{d}</p></article>" for i, t, d in items) + "</div>"
 
 
+def video(c, name):
+    return (f'<video muted loop playsinline preload="none" poster="{c.img("v-" + name)}" '
+            f'data-src="{c.up}assets/video/{name}.mp4" aria-hidden="true" tabindex="-1"></video>')
+
+
+def vband(c, name, title, text):
+    return f"""<section class="vband">
+  {video(c, name)}
+  <div class="wrap rv"><h2>{title}</h2><p>{text}</p></div>
+  <button class="vtoggle" aria-pressed="false" aria-label="{c.t('Pause video', 'Pausar video')}">❚❚</button>
+</section>"""
+
+
+def mosaic(c, items):
+    out = []
+    for img, cap in items:
+        out.append(f'<button class="shot rv" data-full="{c.img(img)}" data-cap="{html.escape(cap)}">'
+                   f'<img src="{c.img(img)}" alt="{html.escape(cap)}" loading="lazy"><span>{cap}</span></button>')
+    return f'<div class="mosaic">{"".join(out)}</div>'
+
+
+def vallarta_photos(c):
+    return [("d-pv-pier", c.t("Los Muertos pier and beach", "Muelle y playa de Los Muertos")),
+            ("d-pv-church", c.t("Our Lady of Guadalupe church", "Parroquia de Guadalupe")),
+            ("d-pv-malecon", c.t("The malecón", "El malecón")),
+            ("d-pv-sunset", c.t("Sunset on the bay", "Atardecer en la bahía")),
+            ("d-pv-town", c.t("Downtown by the sea", "El centro frente al mar"))]
+
+
+def cancun_photos(c):
+    return [("d-cun-beach", c.t("White sand beach", "Playa de arena blanca")),
+            ("d-cun-lagoon", c.t("Lagoon and sea", "Laguna y mar")),
+            ("d-cun-resort", c.t("Hotel zone and Maya ruins", "Zona hotelera y ruinas mayas")),
+            ("d-cun-ocean", c.t("Caribbean turquoise", "Turquesa del Caribe")),
+            ("d-cun-zone", c.t("Hotel zone from the air", "Zona hotelera desde el aire"))]
+
+
+def strip(c):
+    top = [("n-casa-ceiba", "nativa"), ("m-pool-deck", "mirador"), ("n-lagoon", "nativa"), ("m-drone-golf", "mirador"),
+           ("n-clubhouse", "nativa"), ("m-entrance", "mirador"), ("n-cave-0", "nativa")]
+    bottom = [("m-pool-render", "mirador"), ("n-cenote", "nativa"), ("m-lounge", "mirador"), ("n-campfire", "nativa"),
+              ("m-drone-entrance", "mirador"), ("n-villa-aluxes", "nativa"), ("m-clubhouse-render", "mirador")]
+    names = {"nativa": "Nativa Residences", "mirador": "El Mirador Vallarta"}
+    rows = ""
+    for k, items in enumerate((top, bottom)):
+        cells = ""
+        for copy in range(2):
+            hide = ' tabindex="-1" aria-hidden="true"' if copy else ""
+            cells += "".join(
+                f'<a href="{c.url(p)}"{hide}><img src="{c.img(i)}" alt="{names[p]}" loading="lazy"><span>{names[p]}</span></a>'
+                for i, p in items)
+        rows += f'<div class="track{" back" if k else ""}"><div>{cells}</div></div>'
+    return f"""<section class="sec strip">
+  <div class="center rv wrap"><h2 class="big">{c.t('Take a look around', 'Date una vuelta')}</h2>
+  <p class="lead">{c.t('Photographs and renders of our two projects.', 'Fotografías y renders de nuestros dos proyectos.')}</p></div>
+  {rows}
+</section>"""
+
+
 # ---------------------------------------------------------------- pages
 
 def page_home(c):
     slides = [
-        ("n-cenote", c.t("Mexico", "México"),
+        ("mexico", c.t("Mexico", "México"),
          c.t("Your place in Mexico starts here", "Tu lugar en México empieza aquí"),
          c.t("Exclusive properties and high-impact developments for buyers in the United States, Canada and Mexico.",
              "Propiedades exclusivas y desarrollos de alto impacto para compradores en Estados Unidos, Canadá y México."),
          "#projects", c.t("See our projects", "Ver proyectos")),
-        ("m-pool-deck", "Puerto Vallarta",
+        ("vallarta", "Puerto Vallarta",
          c.t("Puerto Vallarta, ready for you", "Puerto Vallarta ya te espera"),
          c.t("Residential lots with immediate delivery in a private, gated community.",
              "Lotes residenciales con entrega inmediata en un condominio privado."),
          c.url("mirador"), c.t("Discover El Mirador", "Conoce El Mirador")),
-        ("n-lagoon", "Cancún",
+        ("cancun", "Cancún",
          c.t("Invest where the jungle meets the Caribbean", "Invierte donde la selva se encuentra con el Caribe"),
          c.t("Nativa Eco Jungle Residences, now in pre-sale near Cancún.",
              "Nativa Eco Jungle Residences, en preventa cerca de Cancún."),
          c.url("nativa"), c.t("Discover Nativa", "Conoce Nativa")),
     ]
     sl, tabs = "", ""
-    for i, (img, name, h, p, href, label) in enumerate(slides):
+    for i, (clip, name, h, p, href, label) in enumerate(slides):
         tag = "h1" if i == 0 else "h2"
         sl += f"""<div class="slide{' on' if i == 0 else ''}"{'' if i == 0 else ' inert'}>
-  <img src="{c.img(img)}" alt="" {'fetchpriority="high"' if i == 0 else 'loading="lazy"'}>
+  {video(c, clip)}
   <div class="slide-text"><{tag} class="display">{h}</{tag}><p>{p}</p><a class="btn" href="{href}">{label}</a></div>
 </div>"""
         tabs += f'<button class="tab{" on" if i == 0 else ""}" aria-label="{c.t("Show", "Mostrar")} {name}"><i></i>{name}</button>'
@@ -360,6 +419,19 @@ def page_home(c):
   </div>
 </section>
 
+<section class="sec mist" id="destinations">
+  <div class="wrap">
+    <div class="center rv"><h2 class="big">{c.t('Two coasts to fall in love with', 'Dos costas para enamorarte')}</h2>
+    <p class="lead">{c.t('The Pacific in Puerto Vallarta and the Caribbean in Cancún.', 'El Pacífico en Puerto Vallarta y el Caribe en Cancún.')}</p></div>
+    <div class="dest-head rv"><div><h3>Puerto Vallarta</h3><p>{c.t('Beaches, mountains and a town full of life. El Mirador Vallarta has lots ready now.', 'Playa, montaña y un pueblo lleno de vida. El Mirador Vallarta tiene lotes listos hoy.')}</p></div>
+      <a class="more" href="{c.url('mirador')}">El Mirador Vallarta</a></div>
+    {mosaic(c, vallarta_photos(c))}
+    <div class="dest-head rv"><div><h3>Cancún</h3><p>{c.t('Turquoise sea and jungle with cenotes. Nativa is in the jungle, about 1 hour away.', 'Mar turquesa y selva con cenotes. Nativa está en la selva, a 1 hora aproximadamente.')}</p></div>
+      <a class="more" href="{c.url('nativa')}">Nativa Residences</a></div>
+    {mosaic(c, cancun_photos(c))}
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
   {row(c, "n-terrace", c.t("Terrace with pool (render)", "Terraza con alberca (render)"),
@@ -380,6 +452,8 @@ def page_home(c):
   </div>
 </section>
 
+{strip(c)}
+
 {numbers(c, "m-drone-wide", c.t("GALOP in figures", "GALOP en cifras"), GALOP_NUMBERS(c))}
 
 <section class="sec">
@@ -391,7 +465,7 @@ def page_home(c):
   </div>
 </section>
 
-{band(c, "n-campfire", c.t("Curious already?", "¿Ya te dio curiosidad?"),
+{band(c, "d-cun-coast", c.t("Curious already?", "¿Ya te dio curiosidad?"),
       c.t("Tell us what you are looking for and we will show you the options that fit.",
           "Cuéntanos qué buscas y te mostramos las opciones que van contigo."),
       c.url("contact"), c.t("Get in touch", "Contáctanos"))}
@@ -439,6 +513,10 @@ def page_about(c):
               'Te conectamos con la naturaleza, con espacios increíbles y con propiedades exclusivas. Y lo hacemos con un equipo legal de primer nivel, arquitectos, diseñadores de interiores, live concierge y un ejecutivo que cuida cada detalle de tu estilo de vida.')}</p>
     </div>
   </div>
+</section>
+
+<section class="sec pt0">
+  <div class="wrap">{mosaic(c, [("d-pv-church", "Puerto Vallarta"), ("n-cave-0", c.t("Cenote at Nativa", "Cenote en Nativa")), ("d-cun-beach", "Cancún"), ("m-drone-golf", "El Mirador Vallarta"), ("n-casa-ceiba", c.t("Nativa (render)", "Nativa (render)"))])}</div>
 </section>
 
 <section class="sec mist" id="mission">
@@ -500,6 +578,9 @@ def page_nativa(c):
         ("n-clubhouse", c.t("Clubhouse", "Casa club"), c.t("A grand conical palapa with restaurant, lounges and teak terrace.", "Una gran palapa cónica con restaurante, salas y terraza de teca.")),
         ("n-lagoon", c.t("Natural pool", "Alberca natural"), c.t("A swimming lagoon with waterfall, palm island and timber bridge.", "Laguna de nado con cascada, isla de palmeras y pasarela de madera.")),
         ("n-campfire", c.t("Campfire and observatory", "Fogata y observatorio"), c.t("Stone seating around the fire and a tower to watch the night sky.", "Gradas de piedra alrededor del fuego y una torre para mirar las estrellas.")),
+        ("n-cenote", "Cenote", c.t("Timber platforms and stairs down to turquoise water.", "Plataformas y escaleras de madera hasta el agua turquesa.")),
+        ("n-terrace", c.t("Terraces and water", "Terrazas y agua"), c.t("Outdoor living open to the jungle.", "Vida al aire libre abierta a la selva.")),
+        ("n-stone-palapa", c.t("Local architecture", "Arquitectura local"), c.t("Limestone and palapa that belong to the landscape.", "Piedra caliza y palapa que pertenecen al paisaje.")),
     ]
     homes = [
         ("n-casa-chukum", "Casa Chukum", c.t("120 m² · 2 bedrooms · 2 baths. A timber stilt house under a palapa, open to the jungle.", "120 m² · 2 recámaras · 2 baños. Palafito de madera bajo palapa, abierto a la selva.")),
@@ -593,6 +674,12 @@ def page_nativa(c):
   </div>
 </section>
 
+{vband(c, "cancun", c.t("Cancún and the Mexican Caribbean", "Cancún y el Caribe Mexicano"),
+       c.t("About 1 hour from Nativa: airport, beaches and the hotel zone.", "A 1 hora aproximadamente de Nativa: aeropuerto, playas y zona hotelera."))}
+<section class="sec">
+  <div class="wrap">{mosaic(c, cancun_photos(c))}</div>
+</section>
+
 <section class="sec mist" id="amenities">
   <div class="wrap">
     <div class="center rv"><h2 class="big">{c.t('Amenities', 'Amenidades')}</h2>
@@ -674,6 +761,9 @@ def page_mirador(c):
         ("m-pool-photo", c.t("Heated pool", "Alberca con calefacción"), c.t("Already built and ready to enjoy.", "Ya construida y lista para disfrutarse.")),
         ("m-lounge", c.t("Social terrace", "Terraza social"), c.t("A shaded space beside the pool to get together.", "Un espacio techado junto a la alberca para convivir.")),
         ("m-playground", c.t("Playground", "Juegos infantiles"), c.t("An area made for the little ones.", "Un área pensada para los más pequeños.")),
+        ("m-entrance", c.t("Controlled access", "Acceso controlado"), c.t("Gatehouse and perimeter wall (render).", "Caseta y barda perimetral (render).")),
+        ("m-drone-golf", c.t("Beside the golf course", "Junto al campo de golf"), c.t("Green views from the development.", "Vistas verdes desde el desarrollo.")),
+        ("m-garden", c.t("Gardens", "Jardines"), c.t("Landscaped areas around the clubhouse.", "Áreas ajardinadas junto a la casa club.")),
     ]
     gal = [
         ("m-drone-entrance", c.t("Entrance seen from the air", "Acceso visto desde el aire"), True),
@@ -724,7 +814,13 @@ def page_mirador(c):
   </div>
 </section>
 
-<section class="sec" id="plan">
+{vband(c, "vallarta", c.t("Your life in Puerto Vallarta", "Tu vida en Puerto Vallarta"),
+       c.t("Beaches, malecón, golf and mountains around you.", "Playas, malecón, golf y montaña a tu alrededor."))}
+<section class="sec">
+  <div class="wrap">{mosaic(c, vallarta_photos(c))}</div>
+</section>
+
+<section class="sec mist" id="plan">
   <div class="wrap">
     <div class="center rv"><h2 class="big">{c.t('Lot plan', 'Lotificación')}</h2>
     <p class="lead">{c.t('Ask us which lots are available and their sizes.', 'Pregúntanos qué lotes están disponibles y sus medidas.')}</p></div>
@@ -764,7 +860,7 @@ def page_mirador(c):
 
 
 def page_contact(c):
-    body = f"""{page_hero(c, "m-drone-golf", c.t("Let's talk", "Hablemos"),
+    body = f"""{page_hero(c, "d-pv-pier", c.t("Let's talk", "Hablemos"),
                 c.t("Tell us where you want to wake up.", "Cuéntanos dónde quieres despertar."))}
 {contact_section(c, c.t("Write to us", "Escríbenos"),
                  c.t("We help you in English and Spanish, from the United States, Canada or Mexico.",

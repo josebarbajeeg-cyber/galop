@@ -78,8 +78,7 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 .hero { position: relative; margin-top: var(--head); height:clamp(580px, calc(100svh - var(--head)), 880px); overflow: hidden; background: #1c1517; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 1.2s; }
 .slide.on { opacity: 1; visibility: visible; }
-.slide > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.01); }
-.slide.on > img { animation: drift 9s ease-out forwards; }
+.slide > video { width: 100%; height: 100%; object-fit: cover; display: block; }
 @keyframes drift { from { transform: scale(1.01); } to { transform: scale(1.11); } }
 .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 12, .28), rgba(20, 10, 12, .38) 55%, rgba(20, 10, 12, .68)); }
 .slide-text { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px 24px 90px; color: #fff; }
@@ -95,15 +94,15 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 .tab.on { opacity: 1; }
 .tab i { display: block; height: 3px; background: rgba(255, 255, 255, .35); margin-bottom: 10px; position: relative; overflow: hidden; }
 .tab i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
-.tab.on i::after { animation: fill 7s linear forwards; }
+.tab.on i::after { animation: fill 10s linear forwards; }
 .hero.paused .tab.on i::after { animation: none; transform: scaleX(1); }
-.hero.paused .slide.on > img { animation-play-state: paused; }
 @keyframes fill { to { transform: scaleX(1); } }
 .pause { background: rgba(0, 0, 0, .3); border: 1px solid rgba(255, 255, 255, .5); color: #fff; width: 36px; height: 36px; font-size: .7rem; cursor: pointer; flex: none; }
 
 /* sections */
 .sec { padding: clamp(70px, 9vw, 130px) 0; }
 .mist { background: var(--mist); }
+.sec.mist + .sec.mist { padding-top: 0; }
 
 /* two doors: the project chooser */
 .doors { display: flex; gap: 10px; width: min(1480px, 100% - 32px); margin: 48px auto 0; height: clamp(500px, 74vh, 680px); }
@@ -118,6 +117,39 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 .door .go::after { color: #fff; }
 .door:hover, .door:focus-visible { flex: 1.45; }
 .door:hover img, .door:focus-visible img { transform: scale(1.06); }
+
+/* video band */
+.vband { position: relative; height: clamp(420px, 82vh, 760px); overflow: hidden; display: flex; align-items: flex-end; color: #fff; background: #1c1517; }
+.vband video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vband::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 8, 11, 0) 40%, rgba(20, 8, 11, .75)); }
+.vband .wrap { position: relative; z-index: 1; padding-bottom: 56px; }
+.vband h2 { color: #fff; font-size: clamp(2rem, 4.6vw, 3.8rem); margin-bottom: .25em; }
+.vband p { font-size: 1.2rem; margin: 0; max-width: 34em; }
+.vtoggle { position: absolute; z-index: 2; left: 18px; top: 18px; width: 36px; height: 36px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .6); color: #fff; font-size: .7rem; cursor: pointer; }
+
+/* photo mosaic */
+.mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 19vw, 250px); gap: 12px; }
+.mosaic .shot { height: 100%; }
+.mosaic .shot:first-child { grid-area: span 2 / span 2; }
+.mosaic .shot:hover img { transform: scale(1.07); }
+.center + .dest-head { margin-top: 56px; }
+.dest-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 40px; flex-wrap: wrap; margin: 72px 0 24px; }
+.dest-head h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 6px; }
+.dest-head p { margin: 0; }
+.pt0 { padding-top: 0; }
+
+/* moving photo strip */
+.strip { overflow: hidden; }
+.track { margin-top: 14px; overflow: hidden; }
+.strip .center + .track { margin-top: 48px; }
+.track > div { display: flex; width: max-content; animation: slideleft 70s linear infinite; }
+.track.back > div { animation-direction: reverse; }
+.track:hover > div, .track:focus-within > div { animation-play-state: paused; }
+.track a { position: relative; flex: none; width: clamp(240px, 30vw, 420px); aspect-ratio: 3 / 2; margin-right: 14px; overflow: hidden; }
+.track img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.track a:hover img { transform: scale(1.08); }
+.track span { position: absolute; left: 0; bottom: 0; background: var(--wine); color: #fff; font-size: .85rem; font-weight: 500; padding: 5px 12px; }
+@keyframes slideleft { to { transform: translateX(-50%); } }
 
 /* alternating rows */
 .row { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(32px, 7vw, 110px); align-items: center; }
@@ -294,6 +326,8 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
   .doors { flex-direction: column; height: auto; }
   .door, .door:hover, .door:focus-visible { flex: none; min-height: 500px; }
   .tiles { grid-template-columns: 1fr 1fr; }
+  .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; gap: 8px; }
+  .mosaic .shot:first-child { grid-area: span 1 / span 2; grid-row: span 2; }
   .rules, .rules.three, .steps { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: repeat(3, 1fr); }
   .foot-grid { grid-template-columns: 1fr 1fr; }
@@ -309,6 +343,7 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
   .tiles, .rules, .rules.three, .steps, .plans, .two-lists, .form, .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
   .tabs { gap: 10px; bottom: 96px; width: calc(100% - 36px); }
+  .tab { flex: 1 1 auto; white-space: nowrap; font-size: .82rem; }
   .hero { height: max(600px, calc(100svh - var(--head))); }
   .slide-text { padding-bottom: 170px; }
 }
@@ -316,5 +351,6 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .rv, .js .wipe img, .slide-text > * { opacity: 1; transform: none; clip-path: none; }
+  .track { overflow-x: auto; }
   @view-transition { navigation: none; }
 }
