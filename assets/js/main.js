@@ -83,6 +83,36 @@
     }).observe(hero);
   }
 
+  /* project doors: each one is a small slideshow */
+  $$('.door').forEach((door, order) => {
+    const pics = $$('.door-slides img', door), kind = $('.door-kind', door), pause = $('.door-pause', door);
+    let i = 0, timer, stopped = reduced, visible = false;
+    const load = k => { const p = pics[k]; if (p.dataset.src && !p.getAttribute('src')) p.src = p.dataset.src; };
+    const show = n => {
+      i = (n + pics.length) % pics.length;
+      load(i); load((i + 1) % pics.length);
+      pics.forEach((p, k) => p.classList.toggle('on', k === i));
+      kind.textContent = pics[i].dataset.kind;
+    };
+    const run = () => {
+      clearTimeout(timer);
+      pause.textContent = stopped ? '►' : '❚❚';
+      pause.setAttribute('aria-pressed', stopped);
+      if (visible && !stopped) timer = setTimeout(() => { show(i + 1); run(); }, 3800 + order * 600);
+    };
+    $$('[data-dir]', door).forEach(b => b.addEventListener('click', () => { show(i + Number(b.dataset.dir)); run(); }));
+    pause.addEventListener('click', () => { stopped = !stopped; run(); });
+    let x0 = null;
+    door.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    door.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const d = e.changedTouches[0].clientX - x0;
+      if (Math.abs(d) > 50) { e.preventDefault(); show(i + (d < 0 ? 1 : -1)); run(); }
+      x0 = null;
+    });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) load(1); run(); }).observe(door);
+  });
+
   /* full-width video bands */
   $$('.vband').forEach(band => {
     const v = $('video', band), btn = $('.vtoggle', band);
@@ -156,13 +186,39 @@
     });
   }
 
-  /* contact form opens WhatsApp with the message ready */
-  $$('form[data-wa]').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault();
-    const d = new FormData(f);
-    const lines = [`${f.dataset.hello} ${d.get('name')}.`, `${f.dataset.int}: ${d.get('interest')}.`];
-    if (d.get('email')) lines.push(`${f.dataset.mail}: ${d.get('email')}`);
-    if (d.get('message')) lines.push(d.get('message'));
-    window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-  }));
+  /* contact form: sends by email; second button opens WhatsApp with the message ready */
+  $$('form[data-ajax]').forEach(f => {
+    const state = $('.form-status', f), send = $('button[type="submit"]', f);
+    const say = (text, bad) => { state.textContent = text; state.classList.toggle('bad', !!bad); };
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      send.disabled = true;
+      say(f.dataset.sending);
+      try {
+        const data = Object.fromEntries(new FormData(f));
+        data.page = location.href;
+        const r = await fetch(f.dataset.ajax, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const answer = await r.json();
+        if (!r.ok || String(answer.success) !== 'true') throw new Error(answer.message);
+        f.reset();
+        say(f.dataset.ok);
+      } catch (err) {
+        say(f.dataset.fail, true);
+      }
+      send.disabled = false;
+    });
+    $('.by-wa', f).addEventListener('click', () => {
+      const name = f.elements.namedItem('name');
+      if (!name.value.trim()) { name.reportValidity(); return; }
+      const d = new FormData(f);
+      const lines = [`${f.dataset.hello} ${d.get('name')}.`, `${f.dataset.int}: ${d.get('interest')}.`];
+      if (d.get('email')) lines.push(`${f.dataset.mail}: ${d.get('email')}`);
+      if (d.get('message')) lines.push(d.get('message'));
+      window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
+  });
 })();

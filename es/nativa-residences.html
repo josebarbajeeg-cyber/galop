@@ -149,13 +149,21 @@
   <div class="wrap contact-grid">
     <div class="rv"><h2>Empieza tu historia en Nativa</h2><p>Pide el plano, los lotes disponibles y la lista de precios vigente.</p>
       <p class="phone"><a href="https://wa.me/17026199069" target="_blank" rel="noopener">+1 (702) 619-9069</a></p></div>
-    <form class="form rv" data-wa="17026199069" data-hello="Hola GALOP, mi nombre es" data-int="Me interesa" data-mail="Mi correo">
+    <form class="form rv" action="https://formsubmit.co/ventas@nativaresidences.com" method="post" data-ajax="https://formsubmit.co/ajax/ventas@nativaresidences.com" data-wa="17026199069" data-hello="Hola GALOP, mi nombre es" data-int="Me interesa" data-mail="Mi correo" data-sending="Enviando…" data-ok="Gracias. Tu mensaje se envió y te responderemos pronto." data-fail="No se pudo enviar tu mensaje. Inténtalo de nuevo o mándalo por WhatsApp.">
+  <input type="hidden" name="_subject" value="Nuevo mensaje desde el sitio GALOP">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label>Tu nombre<input name="name" required autocomplete="name"></label>
-  <label>Correo (opcional)<input name="email" type="email" autocomplete="email"></label>
-  <label class="full">Proyecto<select name="interest"><option selected>Nativa Residences (preventa, Cancún)</option><option>El Mirador Vallarta (entrega inmediata)</option><option>Quiero asesoría</option></select></label>
+  <label>Correo<input name="email" type="email" required autocomplete="email"></label>
+  <label>Teléfono (opcional)<input name="phone" type="tel" autocomplete="tel"></label>
+  <label>Proyecto<select name="interest"><option selected>Nativa Residences (preventa, Cancún)</option><option>El Mirador Vallarta (entrega inmediata)</option><option>Quiero asesoría</option></select></label>
   <label class="full">Mensaje (opcional)<textarea name="message" rows="3"></textarea></label>
-  <div class="full"><button class="btn" type="submit">Enviar por WhatsApp</button>
-  <p class="hint">Se abre WhatsApp con tu mensaje listo para enviar.</p></div>
+  <div class="full">
+    <div class="form-actions"><button class="btn" type="submit">Enviar mensaje</button>
+    <button class="by-wa" type="button">Enviar por WhatsApp</button></div>
+    <p class="form-status" role="status"></p>
+    <p class="hint">Usamos tus datos solo para responderte. El envío por correo lo procesa el servicio FormSubmit.</p>
+  </div>
 </form>
   </div>
 </section>

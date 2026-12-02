@@ -54,26 +54,42 @@
     <p class="lead">What are you looking for? Move in on your plans today, or get in early on the next great destination.</p>
   </div>
   <div class="doors">
-    <a class="door" href="el-mirador-vallarta.html">
-      <img src="assets/img/m-entrance.webp" alt="Entrance of El Mirador Vallarta (render)" loading="lazy">
-      <div>
+    <article class="door door-mirador" aria-roledescription="carousel" aria-label="El Mirador Vallarta">
+      <div class="door-slides"><img src="assets/img/m-entrance.webp" alt="Main entrance" data-kind="Render" loading="lazy" class="on"><img data-src="assets/img/m-drone-golf.webp" alt="Lots beside the golf course" data-kind="Photo" loading="lazy"><img data-src="assets/img/m-pool-deck.webp" alt="Pool and deck" data-kind="Photo" loading="lazy"><img data-src="assets/img/m-clubhouse-render.webp" alt="Clubhouse" data-kind="Render" loading="lazy"><img data-src="assets/img/m-drone-entrance.webp" alt="Entrance seen from the air" data-kind="Photo" loading="lazy"><img data-src="assets/img/m-terrace-render.webp" alt="Poolside terrace" data-kind="Render" loading="lazy"></div>
+      <a class="door-link" href="el-mirador-vallarta.html" tabindex="-1" aria-hidden="true"></a>
+      <img class="door-logo" src="assets/img/m-logo.webp" alt="El Mirador Vallarta">
+      <div class="door-nav">
+        <span class="door-kind">Render</span>
+        <button data-dir="-1" aria-label="Previous picture">‹</button>
+        <button class="door-pause" aria-pressed="false" aria-label="Pause slideshow">❚❚</button>
+        <button data-dir="1" aria-label="Next picture">›</button>
+      </div>
+      <div class="door-text">
         <p class="status">Immediate delivery</p>
         <h3>I want to start now</h3>
         <p class="name">El Mirador Vallarta · Puerto Vallarta, Jalisco</p>
         <p class="desc">158 residential lots with perimeter wall, controlled access and heated pool.</p>
-        <span class="go">See the project</span>
+        <a class="go" href="el-mirador-vallarta.html">See the project</a>
       </div>
-    </a>
-    <a class="door" href="nativa-residences.html">
-      <img src="assets/img/n-casa-ceiba.webp" alt="Nativa Residences home concept (render)" loading="lazy">
-      <div>
+    </article>
+    <article class="door door-nativa" aria-roledescription="carousel" aria-label="Nativa Eco Jungle Residences">
+      <div class="door-slides"><img src="assets/img/n-casa-ceiba.webp" alt="Home concept" data-kind="Render" loading="lazy" class="on"><img data-src="assets/img/n-lagoon.webp" alt="Natural pool" data-kind="Render" loading="lazy"><img data-src="assets/img/n-cave-0.webp" alt="Cenote water inside the cave" data-kind="Photo" loading="lazy"><img data-src="assets/img/n-clubhouse.webp" alt="Clubhouse" data-kind="Render" loading="lazy"><img data-src="assets/img/n-cenote.webp" alt="Open cenote" data-kind="Render" loading="lazy"><img data-src="assets/img/n-real-6.webp" alt="Trail on the land" data-kind="Photo" loading="lazy"></div>
+      <a class="door-link" href="nativa-residences.html" tabindex="-1" aria-hidden="true"></a>
+      <img class="door-logo" src="assets/img/n-logo.webp" alt="Nativa Eco Jungle Residences">
+      <div class="door-nav">
+        <span class="door-kind">Render</span>
+        <button data-dir="-1" aria-label="Previous picture">‹</button>
+        <button class="door-pause" aria-pressed="false" aria-label="Pause slideshow">❚❚</button>
+        <button data-dir="1" aria-label="Next picture">›</button>
+      </div>
+      <div class="door-text">
         <p class="status">Pre-sale</p>
         <h3>I want the best appreciation</h3>
         <p class="name">Nativa Eco Jungle Residences · Cancún, Quintana Roo</p>
         <p class="desc">1,000 m² lots in a 180-hectare jungle reserve with cenotes and resort amenities.</p>
-        <span class="go">See the project</span>
+        <a class="go" href="nativa-residences.html">See the project</a>
       </div>
-    </a>
+    </article>
   </div>
 </section>
 
@@ -141,6 +157,28 @@
       <a class="btn" href="https://wa.me/17026199069?text=Hello%20GALOP%2C%20I%20would%20like%20to%20schedule%20a%20meeting." target="_blank" rel="noopener">Schedule a meeting</a>
     </div>
     <div class="map rv"><iframe title="Map of Guadalajara" src="https://www.google.com/maps?q=Guadalajara,+Jalisco,+Mexico&z=11&output=embed&hl=en" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+<section class="sec" id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv"><h2>Write to us</h2><p>Leave us your details and tell us which project interests you.</p>
+      <p class="phone"><a href="https://wa.me/17026199069" target="_blank" rel="noopener">+1 (702) 619-9069</a></p></div>
+    <form class="form rv" action="https://formsubmit.co/ventas@nativaresidences.com" method="post" data-ajax="https://formsubmit.co/ajax/ventas@nativaresidences.com" data-wa="17026199069" data-hello="Hello GALOP, my name is" data-int="I am interested in" data-mail="My email" data-sending="Sending…" data-ok="Thank you. Your message was sent and we will reply soon." data-fail="Your message could not be sent. Please try again or send it by WhatsApp.">
+  <input type="hidden" name="_subject" value="New message from the GALOP website">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Your name<input name="name" required autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+  <label>Project<select name="interest"><option>Nativa Residences (pre-sale, Cancún)</option><option>El Mirador Vallarta (immediate delivery)</option><option selected>I want advice</option></select></label>
+  <label class="full">Message (optional)<textarea name="message" rows="3"></textarea></label>
+  <div class="full">
+    <div class="form-actions"><button class="btn" type="submit">Send message</button>
+    <button class="by-wa" type="button">Send by WhatsApp</button></div>
+    <p class="form-status" role="status"></p>
+    <p class="hint">Your details are used only to answer you. Email delivery is handled by FormSubmit.</p>
+  </div>
+</form>
   </div>
 </section>
 </main>

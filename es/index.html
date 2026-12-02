@@ -54,26 +54,42 @@
     <p class="lead">¿Qué estás buscando? Empezar tu proyecto hoy mismo, o entrar temprano al próximo gran destino.</p>
   </div>
   <div class="doors">
-    <a class="door" href="el-mirador-vallarta.html">
-      <img src="../assets/img/m-entrance.webp" alt="Acceso de El Mirador Vallarta (render)" loading="lazy">
-      <div>
+    <article class="door door-mirador" aria-roledescription="carousel" aria-label="El Mirador Vallarta">
+      <div class="door-slides"><img src="../assets/img/m-entrance.webp" alt="Acceso principal" data-kind="Render" loading="lazy" class="on"><img data-src="../assets/img/m-drone-golf.webp" alt="Lotes junto al campo de golf" data-kind="Fotografía" loading="lazy"><img data-src="../assets/img/m-pool-deck.webp" alt="Alberca y deck" data-kind="Fotografía" loading="lazy"><img data-src="../assets/img/m-clubhouse-render.webp" alt="Casa club" data-kind="Render" loading="lazy"><img data-src="../assets/img/m-drone-entrance.webp" alt="Acceso visto desde el aire" data-kind="Fotografía" loading="lazy"><img data-src="../assets/img/m-terrace-render.webp" alt="Terraza junto a la alberca" data-kind="Render" loading="lazy"></div>
+      <a class="door-link" href="el-mirador-vallarta.html" tabindex="-1" aria-hidden="true"></a>
+      <img class="door-logo" src="../assets/img/m-logo.webp" alt="El Mirador Vallarta">
+      <div class="door-nav">
+        <span class="door-kind">Render</span>
+        <button data-dir="-1" aria-label="Imagen anterior">‹</button>
+        <button class="door-pause" aria-pressed="false" aria-label="Pausar presentación">❚❚</button>
+        <button data-dir="1" aria-label="Imagen siguiente">›</button>
+      </div>
+      <div class="door-text">
         <p class="status">Entrega inmediata</p>
         <h3>Quiero empezar ya</h3>
         <p class="name">El Mirador Vallarta · Puerto Vallarta, Jalisco</p>
         <p class="desc">158 lotes residenciales con barda perimetral, acceso controlado y alberca con calefacción.</p>
-        <span class="go">Ver el proyecto</span>
+        <a class="go" href="el-mirador-vallarta.html">Ver el proyecto</a>
       </div>
-    </a>
-    <a class="door" href="nativa-residences.html">
-      <img src="../assets/img/n-casa-ceiba.webp" alt="Concepto de casa en Nativa Residences (render)" loading="lazy">
-      <div>
+    </article>
+    <article class="door door-nativa" aria-roledescription="carousel" aria-label="Nativa Eco Jungle Residences">
+      <div class="door-slides"><img src="../assets/img/n-casa-ceiba.webp" alt="Concepto de casa" data-kind="Render" loading="lazy" class="on"><img data-src="../assets/img/n-lagoon.webp" alt="Alberca natural" data-kind="Render" loading="lazy"><img data-src="../assets/img/n-cave-0.webp" alt="Espejo de agua en la gruta" data-kind="Fotografía" loading="lazy"><img data-src="../assets/img/n-clubhouse.webp" alt="Casa club" data-kind="Render" loading="lazy"><img data-src="../assets/img/n-cenote.webp" alt="Cenote abierto" data-kind="Render" loading="lazy"><img data-src="../assets/img/n-real-6.webp" alt="Sendero en el terreno" data-kind="Fotografía" loading="lazy"></div>
+      <a class="door-link" href="nativa-residences.html" tabindex="-1" aria-hidden="true"></a>
+      <img class="door-logo" src="../assets/img/n-logo.webp" alt="Nativa Eco Jungle Residences">
+      <div class="door-nav">
+        <span class="door-kind">Render</span>
+        <button data-dir="-1" aria-label="Imagen anterior">‹</button>
+        <button class="door-pause" aria-pressed="false" aria-label="Pausar presentación">❚❚</button>
+        <button data-dir="1" aria-label="Imagen siguiente">›</button>
+      </div>
+      <div class="door-text">
         <p class="status">Preventa</p>
         <h3>Quiero la mejor plusvalía</h3>
         <p class="name">Nativa Eco Jungle Residences · Cancún, Quintana Roo</p>
         <p class="desc">Lotes de 1,000 m² en 180 hectáreas de selva con cenotes y amenidades de resort.</p>
-        <span class="go">Ver el proyecto</span>
+        <a class="go" href="nativa-residences.html">Ver el proyecto</a>
       </div>
-    </a>
+    </article>
   </div>
 </section>
 
@@ -141,6 +157,28 @@
       <a class="btn" href="https://wa.me/17026199069?text=Hola%20GALOP%2C%20quiero%20agendar%20una%20cita." target="_blank" rel="noopener">Agendar una cita</a>
     </div>
     <div class="map rv"><iframe title="Mapa de Guadalajara" src="https://www.google.com/maps?q=Guadalajara,+Jalisco,+Mexico&z=11&output=embed&hl=es" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+<section class="sec" id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv"><h2>Escríbenos</h2><p>Déjanos tus datos y cuéntanos qué proyecto te interesa.</p>
+      <p class="phone"><a href="https://wa.me/17026199069" target="_blank" rel="noopener">+1 (702) 619-9069</a></p></div>
+    <form class="form rv" action="https://formsubmit.co/ventas@nativaresidences.com" method="post" data-ajax="https://formsubmit.co/ajax/ventas@nativaresidences.com" data-wa="17026199069" data-hello="Hola GALOP, mi nombre es" data-int="Me interesa" data-mail="Mi correo" data-sending="Enviando…" data-ok="Gracias. Tu mensaje se envió y te responderemos pronto." data-fail="No se pudo enviar tu mensaje. Inténtalo de nuevo o mándalo por WhatsApp.">
+  <input type="hidden" name="_subject" value="Nuevo mensaje desde el sitio GALOP">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Tu nombre<input name="name" required autocomplete="name"></label>
+  <label>Correo<input name="email" type="email" required autocomplete="email"></label>
+  <label>Teléfono (opcional)<input name="phone" type="tel" autocomplete="tel"></label>
+  <label>Proyecto<select name="interest"><option>Nativa Residences (preventa, Cancún)</option><option>El Mirador Vallarta (entrega inmediata)</option><option selected>Quiero asesoría</option></select></label>
+  <label class="full">Mensaje (opcional)<textarea name="message" rows="3"></textarea></label>
+  <div class="full">
+    <div class="form-actions"><button class="btn" type="submit">Enviar mensaje</button>
+    <button class="by-wa" type="button">Enviar por WhatsApp</button></div>
+    <p class="form-status" role="status"></p>
+    <p class="hint">Usamos tus datos solo para responderte. El envío por correo lo procesa el servicio FormSubmit.</p>
+  </div>
+</form>
   </div>
 </section>
 </main>

@@ -12,6 +12,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE_URL = "https://josebarbajeeg-cyber.github.io/galop/"
 PHONE_E164 = "17026199069"
 PHONE_SHOW = "+1 (702) 619-9069"
+# Where the contact forms send the messages (Nativa's mailbox for now), through formsubmit.co
+FORM_EMAIL = "ventas@nativaresidences.com"
 
 PAGES = {
     "home":    ("index.html",               "es/index.html"),
@@ -225,13 +227,21 @@ def contact_form(c, preselect="other"):
             ("mirador", c.t("El Mirador Vallarta (immediate delivery)", "El Mirador Vallarta (entrega inmediata)")),
             ("other", c.t("I want advice", "Quiero asesoría"))]
     o = "".join(f'<option{" selected" if k == preselect else ""}>{v}</option>' for k, v in opts)
-    return f"""<form class="form rv" data-wa="{PHONE_E164}" data-hello="{c.t('Hello GALOP, my name is', 'Hola GALOP, mi nombre es')}" data-int="{c.t('I am interested in', 'Me interesa')}" data-mail="{c.t('My email', 'Mi correo')}">
+    return f"""<form class="form rv" action="https://formsubmit.co/{FORM_EMAIL}" method="post" data-ajax="https://formsubmit.co/ajax/{FORM_EMAIL}" data-wa="{PHONE_E164}" data-hello="{c.t('Hello GALOP, my name is', 'Hola GALOP, mi nombre es')}" data-int="{c.t('I am interested in', 'Me interesa')}" data-mail="{c.t('My email', 'Mi correo')}" data-sending="{c.t('Sending…', 'Enviando…')}" data-ok="{c.t('Thank you. Your message was sent and we will reply soon.', 'Gracias. Tu mensaje se envió y te responderemos pronto.')}" data-fail="{c.t('Your message could not be sent. Please try again or send it by WhatsApp.', 'No se pudo enviar tu mensaje. Inténtalo de nuevo o mándalo por WhatsApp.')}">
+  <input type="hidden" name="_subject" value="{c.t('New message from the GALOP website', 'Nuevo mensaje desde el sitio GALOP')}">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label>{c.t('Your name', 'Tu nombre')}<input name="name" required autocomplete="name"></label>
-  <label>{c.t('Email (optional)', 'Correo (opcional)')}<input name="email" type="email" autocomplete="email"></label>
-  <label class="full">{c.t('Project', 'Proyecto')}<select name="interest">{o}</select></label>
+  <label>{c.t('Email', 'Correo')}<input name="email" type="email" required autocomplete="email"></label>
+  <label>{c.t('Phone (optional)', 'Teléfono (opcional)')}<input name="phone" type="tel" autocomplete="tel"></label>
+  <label>{c.t('Project', 'Proyecto')}<select name="interest">{o}</select></label>
   <label class="full">{c.t('Message (optional)', 'Mensaje (opcional)')}<textarea name="message" rows="3"></textarea></label>
-  <div class="full"><button class="btn" type="submit">{c.t('Send by WhatsApp', 'Enviar por WhatsApp')}</button>
-  <p class="hint">{c.t('WhatsApp opens with your message ready to send.', 'Se abre WhatsApp con tu mensaje listo para enviar.')}</p></div>
+  <div class="full">
+    <div class="form-actions"><button class="btn" type="submit">{c.t('Send message', 'Enviar mensaje')}</button>
+    <button class="by-wa" type="button">{c.t('Send by WhatsApp', 'Enviar por WhatsApp')}</button></div>
+    <p class="form-status" role="status"></p>
+    <p class="hint">{c.t('Your details are used only to answer you. Email delivery is handled by FormSubmit.', 'Usamos tus datos solo para responderte. El envío por correo lo procesa el servicio FormSubmit.')}</p>
+  </div>
 </form>"""
 
 
@@ -353,6 +363,52 @@ def strip(c):
 </section>"""
 
 
+def mirador_slides(c):
+    return [("m-entrance", c.t("Main entrance", "Acceso principal"), False),
+            ("m-drone-golf", c.t("Lots beside the golf course", "Lotes junto al campo de golf"), True),
+            ("m-pool-deck", c.t("Pool and deck", "Alberca y deck"), True),
+            ("m-clubhouse-render", c.t("Clubhouse", "Casa club"), False),
+            ("m-drone-entrance", c.t("Entrance seen from the air", "Acceso visto desde el aire"), True),
+            ("m-terrace-render", c.t("Poolside terrace", "Terraza junto a la alberca"), False)]
+
+
+def nativa_slides(c):
+    return [("n-casa-ceiba", c.t("Home concept", "Concepto de casa"), False),
+            ("n-lagoon", c.t("Natural pool", "Alberca natural"), False),
+            ("n-cave-0", c.t("Cenote water inside the cave", "Espejo de agua en la gruta"), True),
+            ("n-clubhouse", c.t("Clubhouse", "Casa club"), False),
+            ("n-cenote", c.t("Open cenote", "Cenote abierto"), False),
+            ("n-real-6", c.t("Trail on the land", "Sendero en el terreno"), True)]
+
+
+def door(c, page, logo, project, photos, status, title, place, text):
+    imgs = ""
+    for i, (img, cap, real) in enumerate(photos):
+        kind = c.t("Photo", "Fotografía") if real else "Render"
+        src = f'src="{c.img(img)}"' if i == 0 else f'data-src="{c.img(img)}"'
+        on = ' class="on"' if i == 0 else ""
+        imgs += f'<img {src} alt="{html.escape(cap)}" data-kind="{kind}" loading="lazy"{on}>'
+    first = c.t("Photo", "Fotografía") if photos[0][2] else "Render"
+    return f"""<article class="door door-{page}" aria-roledescription="carousel" aria-label="{project}">
+      <div class="door-slides">{imgs}</div>
+      <a class="door-link" href="{c.url(page)}" tabindex="-1" aria-hidden="true"></a>
+      <img class="door-logo" src="{c.img(logo)}" alt="{project}">
+      <div class="door-nav">
+        <span class="door-kind">{first}</span>
+        <button data-dir="-1" aria-label="{c.t('Previous picture', 'Imagen anterior')}">‹</button>
+        <button class="door-pause" aria-pressed="false" aria-label="{c.t('Pause slideshow', 'Pausar presentación')}">❚❚</button>
+        <button data-dir="1" aria-label="{c.t('Next picture', 'Imagen siguiente')}">›</button>
+      </div>
+      <div class="door-text">
+        <p class="status">{status}</p>
+        <h3>{title}</h3>
+        <p class="name">{place}</p>
+        <p class="desc">{text}</p>
+        <a class="go" href="{c.url(page)}">{c.t('See the project', 'Ver el proyecto')}</a>
+      </div>
+    </article>"""
+
+
 # ---------------------------------------------------------------- pages
 
 def page_home(c):
@@ -394,28 +450,16 @@ def page_home(c):
                          '¿Qué estás buscando? Empezar tu proyecto hoy mismo, o entrar temprano al próximo gran destino.')}</p>
   </div>
   <div class="doors">
-    <a class="door" href="{c.url('mirador')}">
-      <img src="{c.img('m-entrance')}" alt="{c.t('Entrance of El Mirador Vallarta (render)', 'Acceso de El Mirador Vallarta (render)')}" loading="lazy">
-      <div>
-        <p class="status">{c.t('Immediate delivery', 'Entrega inmediata')}</p>
-        <h3>{c.t('I want to start now', 'Quiero empezar ya')}</h3>
-        <p class="name">El Mirador Vallarta · Puerto Vallarta, Jalisco</p>
-        <p class="desc">{c.t('158 residential lots with perimeter wall, controlled access and heated pool.',
-                             '158 lotes residenciales con barda perimetral, acceso controlado y alberca con calefacción.')}</p>
-        <span class="go">{c.t('See the project', 'Ver el proyecto')}</span>
-      </div>
-    </a>
-    <a class="door" href="{c.url('nativa')}">
-      <img src="{c.img('n-casa-ceiba')}" alt="{c.t('Nativa Residences home concept (render)', 'Concepto de casa en Nativa Residences (render)')}" loading="lazy">
-      <div>
-        <p class="status">{c.t('Pre-sale', 'Preventa')}</p>
-        <h3>{c.t('I want the best appreciation', 'Quiero la mejor plusvalía')}</h3>
-        <p class="name">Nativa Eco Jungle Residences · Cancún, Quintana Roo</p>
-        <p class="desc">{c.t('1,000 m² lots in a 180-hectare jungle reserve with cenotes and resort amenities.',
-                             'Lotes de 1,000 m² en 180 hectáreas de selva con cenotes y amenidades de resort.')}</p>
-        <span class="go">{c.t('See the project', 'Ver el proyecto')}</span>
-      </div>
-    </a>
+    {door(c, "mirador", "m-logo", "El Mirador Vallarta", mirador_slides(c),
+          c.t("Immediate delivery", "Entrega inmediata"), c.t("I want to start now", "Quiero empezar ya"),
+          "El Mirador Vallarta · Puerto Vallarta, Jalisco",
+          c.t("158 residential lots with perimeter wall, controlled access and heated pool.",
+              "158 lotes residenciales con barda perimetral, acceso controlado y alberca con calefacción."))}
+    {door(c, "nativa", "n-logo", "Nativa Eco Jungle Residences", nativa_slides(c),
+          c.t("Pre-sale", "Preventa"), c.t("I want the best appreciation", "Quiero la mejor plusvalía"),
+          "Nativa Eco Jungle Residences · Cancún, Quintana Roo",
+          c.t("1,000 m² lots in a 180-hectare jungle reserve with cenotes and resort amenities.",
+              "Lotes de 1,000 m² en 180 hectáreas de selva con cenotes y amenidades de resort."))}
   </div>
 </section>
 
@@ -471,6 +515,8 @@ def page_home(c):
       c.url("contact"), c.t("Get in touch", "Contáctanos"))}
 
 {maps_section(c)}
+{contact_section(c, c.t("Write to us", "Escríbenos"),
+                 c.t("Leave us your details and tell us which project interests you.", "Déjanos tus datos y cuéntanos qué proyecto te interesa."))}
 """
     return (c.t("GALOP Real Estate Group | Exclusive properties in Mexico",
                 "GALOP Real Estate Group | Propiedades exclusivas en México"),
